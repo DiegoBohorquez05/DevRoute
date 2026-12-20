@@ -1,0 +1,21 @@
+# Dependencias y builds
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+
+# Secretos (NUNCA subir)
+.env
+.env.*
+!.env.example
+
+# IDE y SO
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
