@@ -56,6 +56,9 @@ export default function Login() {
                     <p className="auth-card__pie">
                         ¿Eres estudiante y aún no tienes cuenta? <Link to="/registro">Regístrate</Link>
                     </p>
+                    <Link to="/" className="btn btn--outline btn--sm btn--block auth-volver">
+                        ← Volver al inicio
+                    </Link>
                 </section>
             </main>
         </div>

@@ -95,6 +95,9 @@ export default function Registro() {
                 <p className="auth-card__pie">
                     ¿Ya tienes cuenta? <Link to="/login">Iniciar sesión</Link>
                 </p>
+                <Link to="/" className="btn btn--outline btn--sm btn--block auth-volver">
+                    ← Volver al inicio
+                </Link>
             </section>
         </main>
     )
