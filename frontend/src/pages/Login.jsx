@@ -1,16 +1,29 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import Campo from '../components/auth/Campo.jsx'
+import { useAuth } from '../context/useAuth.js'
+import { rutaPorRol } from '../lib/roles.js'
 import './auth.css'
 
 export default function Login() {
-    const [aviso, setAviso] = useState('')
+    const { perfil, cargando, errorSesion, iniciarSesion } = useAuth()
+    const [error, setError] = useState('')
+    const [enviando, setEnviando] = useState(false)
 
-    function enviar(evento) {
+    // Si ya hay sesión (o se acaba de iniciar), va directo al dashboard de su rol.
+    if (!cargando && perfil) return <Navigate to={rutaPorRol(perfil.rol)} replace />
+
+    async function enviar(evento) {
         evento.preventDefault()
-        // TODO(auth): conectar con Supabase Auth (signInWithPassword) en el siguiente paso.
-        setAviso('Vista maquetada: el inicio de sesión se conectará con Supabase en el siguiente paso.')
+        const f = new FormData(evento.currentTarget)
+        setError('')
+        setEnviando(true)
+        const resultado = await iniciarSesion(f.get('correo') ?? '', f.get('clave') ?? '')
+        if (resultado.error) setError(resultado.error)
+        setEnviando(false)
     }
+
+    const mensaje = error || errorSesion
 
     return (
         <div className="auth auth--split">
@@ -50,9 +63,11 @@ export default function Login() {
                             autoComplete="current-password"
                             required
                         />
-                        <button type="submit" className="btn btn--primary btn--block">Ingresar</button>
+                        {mensaje && <p className="auth-error" role="alert">{mensaje}</p>}
+                        <button type="submit" className="btn btn--primary btn--block" disabled={enviando || cargando}>
+                            {enviando || cargando ? 'Ingresando...' : 'Ingresar'}
+                        </button>
                     </form>
-                    {aviso && <p className="auth-aviso" role="status">{aviso}</p>}
                     <p className="auth-card__pie">
                         ¿Eres estudiante y aún no tienes cuenta? <Link to="/registro">Regístrate</Link>
                     </p>

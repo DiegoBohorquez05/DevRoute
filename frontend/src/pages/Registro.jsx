@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import Campo from '../components/auth/Campo.jsx'
+import { useAuth } from '../context/useAuth.js'
+import { rutaPorRol } from '../lib/roles.js'
 import './auth.css'
 
 const CORREO_UTS = /^[^\s@]+@uts\.edu\.co$/i
@@ -17,10 +19,15 @@ function validar({ nombre, correo, clave, consentimiento }) {
 }
 
 export default function Registro() {
+    const { perfil, cargando, registrar } = useAuth()
     const [errores, setErrores] = useState({})
-    const [aviso, setAviso] = useState('')
+    const [errorServidor, setErrorServidor] = useState('')
+    const [enviando, setEnviando] = useState(false)
+    const [correoPendiente, setCorreoPendiente] = useState('')
 
-    function enviar(evento) {
+    if (!cargando && perfil) return <Navigate to={rutaPorRol(perfil.rol)} replace />
+
+    async function enviar(evento) {
         evento.preventDefault()
         const f = new FormData(evento.currentTarget)
         const datos = {
@@ -31,12 +38,31 @@ export default function Registro() {
         }
         const encontrados = validar(datos)
         setErrores(encontrados)
-        setAviso('')
-        if (Object.keys(encontrados).length === 0) {
-            // TODO(auth): conectar con Supabase Auth (signUp con nombre y consentimiento
-            // en user_metadata) en el siguiente paso.
-            setAviso('Vista maquetada: el registro se conectará con Supabase en el siguiente paso.')
-        }
+        setErrorServidor('')
+        if (Object.keys(encontrados).length > 0) return
+
+        setEnviando(true)
+        const resultado = await registrar(datos)
+        setEnviando(false)
+        if (resultado.error) setErrorServidor(resultado.error)
+        else if (resultado.requiereConfirmacion) setCorreoPendiente(datos.correo.trim().toLowerCase())
+        // Sin verificación de correo, la sesión se abre sola y se redirige al dashboard.
+    }
+
+    if (correoPendiente) {
+        return (
+            <main className="auth auth--centro">
+                <section className="auth-card" aria-labelledby="registro-ok">
+                    <Link to="/" className="logo">&gt;_ DevRoute</Link>
+                    <h1 id="registro-ok">Revisa tu correo</h1>
+                    <p className="auth-exito" role="status">
+                        Te enviamos un enlace de verificación a <strong>{correoPendiente}</strong>.
+                        Confírmalo para poder iniciar sesión.
+                    </p>
+                    <Link to="/login" className="btn btn--primary btn--block">Ir a iniciar sesión</Link>
+                </section>
+            </main>
+        )
     }
 
     return (
@@ -89,9 +115,11 @@ export default function Registro() {
                         </p>
                     )}
 
-                    <button type="submit" className="btn btn--primary btn--block">Registrarme</button>
+                    {errorServidor && <p className="auth-error" role="alert">{errorServidor}</p>}
+                    <button type="submit" className="btn btn--primary btn--block" disabled={enviando}>
+                        {enviando ? 'Creando cuenta...' : 'Registrarme'}
+                    </button>
                 </form>
-                {aviso && <p className="auth-aviso" role="status">{aviso}</p>}
                 <p className="auth-card__pie">
                     ¿Ya tienes cuenta? <Link to="/login">Iniciar sesión</Link>
                 </p>
