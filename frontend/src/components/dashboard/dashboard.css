@@ -1,0 +1,180 @@
+/* DevRoute · Estructura y vistas de los dashboards (tema oscuro) */
+
+.dash {
+    display: grid;
+    grid-template-columns: 11.25rem minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+/* ---------- Barra lateral ---------- */
+.dash__lateral {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 0.7rem;
+    background: #0f1410;
+    border-right: 1px solid #1f2b23;
+}
+.dash__cabecera { display: flex; align-items: center; justify-content: space-between; padding: 0 0.4rem; margin-bottom: 1.2rem; }
+.dash__menu-btn { display: none; }
+.dash__plegable { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.dash__nav { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.dash__enlace {
+    display: block;
+    padding: 0.55rem 0.7rem;
+    border-left: 2px solid transparent;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    transition: color 0.15s ease;
+}
+.dash__enlace:hover { color: var(--text); }
+.dash__enlace--activo {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: linear-gradient(90deg, rgba(57, 255, 20, 0.2), transparent);
+}
+
+.dash__ubicacion { margin: 0.2rem 0; }
+.dash__ubicacion-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0.7rem;
+    background: transparent;
+    border: 1px solid #19221c;
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+.dash__ubicacion-btn span:last-child { color: var(--accent); font-size: 0.6rem; }
+.dash__migas { display: grid; gap: 0.1rem; padding: 0.6rem 0.7rem 0.4rem; color: var(--muted); font-size: 0.62rem; }
+.dash__migas-actual { color: var(--accent); }
+
+.dash__salir {
+    margin-top: auto;
+    padding: 0.6rem 0.7rem;
+    background: none;
+    border: 0;
+    text-align: left;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+.dash__salir:hover { color: var(--text); }
+
+/* ---------- Contenido ---------- */
+.dash__main {
+    padding: 1.8rem 2.2rem 3rem;
+    background: radial-gradient(700px 320px at 100% 0%, rgba(57, 255, 20, 0.08), transparent 70%) no-repeat;
+}
+.dash-titulo {
+    margin: 0.2rem 0 1.2rem;
+    font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+    letter-spacing: -0.01em;
+}
+.dash-titulo .acento {
+    background: linear-gradient(90deg, var(--text), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.dash-aviso {
+    padding: 0.8rem 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+.dash-nota { margin-top: 2rem; color: var(--muted); font-size: 0.65rem; }
+.dash-mensaje { margin: 0 0 1rem; padding: 0.6rem 0.9rem; border-radius: 10px; font-size: 0.72rem; }
+.dash-mensaje--ok { border: 1px solid var(--accent); color: var(--text); }
+.dash-mensaje--error { border: 1px solid #ff6b6b; color: #ff8a8a; }
+
+/* ---------- Controles compartidos ---------- */
+.entrada {
+    padding: 0.6rem 0.8rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.72rem;
+}
+.entrada:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.15); }
+.entrada::placeholder { color: var(--muted); opacity: 0.7; }
+.chip {
+    padding: 0.35rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.65rem;
+    cursor: pointer;
+}
+.chip[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); background: rgba(57, 255, 20, 0.08); }
+
+/* ---------- Gestión de usuarios ---------- */
+.barra-filtros { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 1.2rem; }
+.barra-filtros .entrada { width: min(100%, 17rem); }
+.usuarios-layout { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.2rem; align-items: start; }
+.tabla-panel {
+    overflow-x: auto;
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+.tabla th { padding: 0.8rem 0.7rem; text-align: left; color: var(--muted); font-size: 0.62rem; font-weight: 400; white-space: nowrap; }
+.tabla td { padding: 0.8rem 0.7rem; border-top: 1px solid var(--border); vertical-align: middle; }
+.tabla__nombre { display: block; font-weight: 700; }
+.tabla__correo { display: block; color: var(--muted); font-size: 0.62rem; }
+.tabla__acciones { display: flex; gap: 0.4rem; flex-wrap: nowrap; }
+.tabla__acciones .btn { white-space: nowrap; padding-inline: 0.75rem; }
+.tabla__vacio { padding: 1.4rem 1rem; color: var(--muted); font-size: 0.72rem; }
+.tabla select.entrada { min-width: 7.5rem; }
+
+.panel-crear {
+    padding: 1.2rem;
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+.panel-crear h2 { margin-bottom: 0.8rem; font-size: 0.95rem; }
+.panel-crear fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.panel-crear fieldset:disabled { opacity: 0.55; }
+.panel-crear label { display: block; margin-bottom: 0.3rem; color: var(--muted); font-size: 0.62rem; }
+.panel-crear .entrada { width: 100%; margin-bottom: 0.8rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .usuarios-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+    .dash { grid-template-columns: 1fr; }
+    .dash__lateral { position: sticky; top: 0; z-index: 10; height: auto; padding: 0.7rem 1rem; }
+    .dash__cabecera { margin-bottom: 0; }
+    .dash__menu-btn {
+        display: inline-block;
+        padding: 0.35rem 0.8rem;
+        background: transparent;
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 0.7rem;
+        cursor: pointer;
+    }
+    .dash__plegable { display: none; padding-top: 0.8rem; }
+    .dash__lateral--abierto .dash__plegable { display: flex; }
+    .dash__salir { margin-top: 0.6rem; }
+    .dash__main { padding: 1.4rem 1rem 3rem; }
+}
